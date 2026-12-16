@@ -1,0 +1,85 @@
+{
+  "name": "Slovenia Open Data Scraper",
+  "description": "Collect Slovenia Open Data records and export id, organization id, tags id, extras id, resources id, additional resources id as structured JSON, CSV or Excel data.",
+  "supportedInterfaces": [
+    {
+      "url": "https://apify-slovenia-open-data-scraper-a2a.example.com/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "benthepythondev",
+    "url": "https://apify.com/benthepythondev"
+  },
+  "version": "1.0.6",
+  "documentationUrl": "https://apify.com/benthepythondev/slovenia-open-data-scraper",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extendedAgentCard": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "skills": [
+    {
+      "id": "slovenia-open-data.search_datasets",
+      "name": "Search Slovenia podatki.gov.si catalog records",
+      "description": "Search the Slovenia podatki.gov.si open-data catalog and return normalized catalog rows with dataset id, organization id, tag id, extras id, resource ids, name, organization name, tag name, resource names, title, source and scraped_at. Maps directly to the Apify Actor input schema: optional query (case-insensitive filter on dataset names, titles, notes and descriptions) and maxResults from 1 to 1000 (default 3). An empty query returns the latest catalog records.",
+      "tags": [
+        "slovenia",
+        "podatki.gov.si",
+        "open-data",
+        "government-data",
+        "catalog",
+        "apify"
+      ],
+      "examples": [
+        "Search podatki.gov.si for health datasets",
+        "Find datasets about promet in Slovenia open data",
+        "{\"query\": \"zdravje\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    },
+    {
+      "id": "slovenia-open-data.catalog_summary",
+      "name": "Summarize a Slovenia podatki.gov.si catalog slice",
+      "description": "Run a podatki.gov.si catalog search and return deterministic aggregates computed only from the returned rows: dataset count, breakdowns by organization and tag, linked-resource field counts and share, extras coverage, title coverage, and the top organizations. Missing organizations are grouped as unknown and missing tags as uncategorized. No figure is estimated or invented.",
+      "tags": [
+        "slovenia",
+        "podatki.gov.si",
+        "open-data",
+        "catalog-analysis",
+        "statistics",
+        "apify"
+      ],
+      "examples": [
+        "Summarize the dataset catalog by organization",
+        "Summarize health datasets in podatki.gov.si by tag",
+        "{\"skill\": \"slovenia-open-data.catalog_summary\", \"query\": \"zdravje\", \"maxResults\": 25}"
+      ],
+      "inputModes": [
+        "application/json",
+        "text/plain"
+      ],
+      "outputModes": [
+        "application/json",
+        "text/plain"
+      ]
+    }
+  ],
+  "iconUrl": "https://apify-image-uploads-prod.s3.us-east-1.amazonaws.com/OrNCCV6o1j55LyOTZ-actor-gxRS7GB0QkDefoS6O-B15PR2FZ1N-slovenia-open-data-scraper.png"
+}

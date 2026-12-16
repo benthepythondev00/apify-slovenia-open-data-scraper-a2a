@@ -1,0 +1,51 @@
+# Slovenia Open Data Scraper A2A Agent
+
+> A2A v1.0 Agent Card and JSON-RPC 2.0 server for the Slovenia Open Data Scraper Apify Actor, returning podatki.gov.si catalog records and deterministic catalog summaries.
+
+## What it is
+
+Slovenia Open Data Scraper A2A is a self-hostable A2A v1.0 agent for the Slovenia podatki.gov.si open-data catalog. It wraps the public Apify Actor at https://apify.com/benthepythondev/slovenia-open-data-scraper. Agents discover it at `/.well-known/agent-card.json`, read the two skills, and call `POST /a2a` with JSON-RPC 2.0.
+
+## Skills
+
+- `slovenia-open-data.search_datasets`: search Slovenia podatki.gov.si catalog records with an optional case-insensitive query (names, titles, notes and descriptions) and maxResults (1 to 1000, default 3). Returns rows with id, organization_id, tags_id, extras_id, resources_id, additional_resources_id, individual_resources_id, name, organization_name, tags_name, resources_name, additional_resources_name, individual_resources_name, title, source and scraped_at.
+- `slovenia-open-data.catalog_summary`: run a search and compute deterministic aggregates from the returned rows only: counts by organization and tag, resource field counts and share, extras coverage, title coverage, and top organizations. Missing organizations are grouped as unknown and missing tags as uncategorized.
+
+## Endpoints (after self-hosting)
+
+- Agent Card: `/.well-known/agent-card.json` (A2A v1.0 AgentCard, JSONRPC interface at `/a2a`)
+- Catalog: `/.well-known/agents.json` (array of agents with capability JSON Schemas)
+- RPC: `POST /a2a` with methods `SendMessage`, `GetTask`, `ListTasks`, `CancelTask`
+- Health: `GET /health`
+
+## Setup
+
+Requirements: Python 3.9 or newer, no third-party packages.
+
+```bash
+git clone https://github.com/benthepythondev00/apify-slovenia-open-data-scraper-a2a.git
+cd apify-slovenia-open-data-scraper-a2a
+python3 -m unittest discover -s tests -v
+export APIFY_TOKEN=<your Apify API token>
+export A2A_PUBLIC_URL=https://your-agent-host.example
+python3 server.py --host 127.0.0.1 --port 8787
+```
+
+## Key facts
+
+- Protocol: A2A 1.0, JSON-RPC 2.0 binding.
+- Capabilities: streaming false, pushNotifications false, extendedAgentCard false.
+- Task state is in memory for the last 500 tasks and is not persisted across restarts.
+- Every successful search runs the paid Apify Actor on the server's account. Set `A2A_BEARER_TOKEN` when exposed publicly.
+- Product page and live pricing: https://apify.com/benthepythondev/slovenia-open-data-scraper
+- Source: https://github.com/benthepythondev00/apify-slovenia-open-data-scraper-a2a
+
+## Example task
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"SendMessage","params":{"message":{"messageId":"msg-1","role":"ROLE_USER","parts":[{"data":{"query":"zdravje","maxResults":25}}]}}}
+```
+
+## Independent project
+
+This is an independent wrapper around the public Apify Actor. It is not endorsed by Apify or podatki.gov.si.
